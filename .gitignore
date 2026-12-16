@@ -1,0 +1,7 @@
+__pycache__/
+.pytest_cache/
+*.pyc
+.env
+.superpowers/
+agent-config/.claude/traces/
+agent-config/.claude/settings.local.json
