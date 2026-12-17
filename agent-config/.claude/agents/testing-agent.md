@@ -50,7 +50,8 @@ Khi giao việc, ghi rõ đầu vào (đường dẫn file, STT, module, nodeid)
 5. Kiểm chứng bằng Bash: chạy từng test đích (`python -m pytest <file> -q`) rồi `python -m pytest --collect-only -q`.
 6. Test fail → `test-healer`, tối đa **2 vòng mỗi test**. Lỗi sản phẩm có bằng chứng → test giữ FAIL với
    `known_bug(reason)`, `outcome` = `known_bug`. Sau 2 vòng vẫn fail vì lỗi test → `outcome` = `skipped`,
-   `reason` nêu dòng lỗi ngắn nhất; không để lại file test hỏng (giao `test-writer` gỡ file mới của case đó).
+   `reason` bắt đầu bằng `test vẫn fail:` rồi dòng lỗi ngắn nhất, `files` liệt kê file của case đó để người
+   review quyết định (bạn và subagent không có quyền xoá file).
 7. Giao `test-reviewer` toàn bộ thay đổi. Lỗi chặn → `test-writer` sửa **tối đa 1 lần**, chạy lại bước 5.
 8. Test pass, hoặc skip có lý do rõ (thiếu dữ liệu, thiếu quyền, thao tác phá dữ liệu thật) → `outcome` = `done`.
 

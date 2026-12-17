@@ -8,6 +8,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -56,7 +57,12 @@ def split_final_message(text: str) -> tuple[dict | None, str]:
 
 
 def _run_claude(cmd: list[str], cwd: Path, env: dict[str, str], timeout_s: int) -> str | None:
-    """Thin wrapper so tests never start claude. None means timeout."""
+    """Thin wrapper so tests never start claude. None means timeout.
+
+    Resolves the executable through PATH/PATHEXT first: npm installs claude as claude.cmd,
+    which CreateProcess cannot find from the bare name.
+    """
+    cmd = [shutil.which(cmd[0]) or cmd[0], *cmd[1:]]
     try:
         proc = subprocess.run(cmd, cwd=cwd, env=env, capture_output=True, text=True,
                               encoding="utf-8", errors="replace", timeout=timeout_s)

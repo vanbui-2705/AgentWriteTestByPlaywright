@@ -113,3 +113,20 @@ def test_main_bad_output_records_tail(tmp_path, monkeypatch):
     assert session["is_error"] is True and session["subtype"] == "bad_output"
     assert len(session["raw"]) == 2000 and session["raw"].endswith("not json")
     assert not (run_dir / "result.json").exists()
+
+
+def test_run_claude_resolves_cmd_shim(monkeypatch, tmp_path):
+    """On Windows npm installs claude as claude.cmd; CreateProcess needs the full path."""
+    seen = {}
+
+    class Done:
+        stdout = "{}"
+
+    def fake_run(cmd, **kwargs):
+        seen["cmd"] = cmd
+        return Done()
+
+    monkeypatch.setattr(run_agent.shutil, "which", lambda name: r"C:\npm\claude.CMD")
+    monkeypatch.setattr(run_agent.subprocess, "run", fake_run)
+    assert run_agent._run_claude(["claude", "-p", "x"], tmp_path, {}, 5) == "{}"
+    assert seen["cmd"] == [r"C:\npm\claude.CMD", "-p", "x"]
