@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Edit(./tests/**)", "Edit(./pages/**)", "Edit(./components/**)", "Edit(./api/**)",
+      "Edit(./fixtures/**)", "Edit(./data/**)", "Edit(./pytest.ini)", "Edit(./conftest.py)",
+      "Write(./tests/**)", "Write(./pages/**)", "Write(./components/**)", "Write(./api/**)",
+      "Write(./fixtures/**)", "Write(./data/**)",
+      "Bash(pytest:*)", "Bash(python -m pytest:*)", "Bash(git status:*)", "Bash(git diff:*)",
+      "PowerShell(pytest:*)", "PowerShell(python -m pytest:*)",
+      "mcp__plugin_playwright_playwright__*"
+    ],
+    "deny": [
+      "Bash(git add:*)", "Bash(git commit:*)", "Bash(git push:*)", "Bash(gh:*)",
+      "Bash(env:*)", "Bash(printenv:*)", "PowerShell(git add:*)", "PowerShell(git commit:*)",
+      "PowerShell(git push:*)", "PowerShell(gh:*)", "PowerShell(Get-ChildItem env:*)",
+      "Read(./.env)", "Read(./.auth/**)"
+    ]
+  }
+}

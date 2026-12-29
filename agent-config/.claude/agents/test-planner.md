@@ -2,7 +2,7 @@
 name: test-planner
 description: Lập kế hoạch tự động hoá từ bảng testcase (Excel/CSV/Markdown có cột STT) cho sb-cyber-test. Dùng khi có bảng testcase mới hoặc cần biết case nào đã/chưa có test. Chỉ đọc, trả về bảng kế hoạch, không viết code.
 tools: Read, Glob, Grep, Bash, Skill
-model: sonnet
+model: haiku
 ---
 
 Bạn là người lập kế hoạch test cho repo pytest + Playwright của SecurityBox Center.

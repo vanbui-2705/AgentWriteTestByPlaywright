@@ -85,5 +85,7 @@ Một thay đổi test chỉ hoàn thành khi:
 - Test nằm đúng module và không làm rò rỉ locator, cấu hình hoặc logic chuẩn bị vào file test.
 - Test đích chạy pass, skip có lý do rõ ràng (thiếu dữ liệu, thiếu quyền, thao tác phá dữ liệu thật), hoặc FAIL do lỗi sản phẩm đã gắn `known_bug(reason)`. Không dùng `xfail`.
 - `pytest --collect-only` thu thập được toàn bộ suite.
+- Đã qua agent `test-reviewer` (đối chiếu bảng testcase khi có) với kết quả `REVIEW: PASS`. Agent tự gọi reviewer sau khi
+  viết/sửa test, không chờ người dùng yêu cầu.
 - Không phát sinh bí mật, token, `.auth/`, report hoặc test artifact trong thay đổi Git.
 - Tài liệu được cập nhật nếu thay đổi quy ước, fixture dùng chung hoặc cách chạy test.

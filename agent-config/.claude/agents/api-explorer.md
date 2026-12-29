@@ -1,7 +1,7 @@
 ---
 name: api-explorer
 description: Tìm endpoint sb-cyber-service (Django/DRF/knox) cho một module và viết API client api/<module>_api.py cùng fixture tạo/dọn dữ liệu. Dùng khi test cần chuẩn bị dữ liệu qua API, cleanup, hoặc test API mà chưa có client.
-tools: Read, Glob, Grep, Edit, Write, Bash, PowerShell, Skill, mcp__plugin_playwright_playwright__browser_navigate, mcp__plugin_playwright_playwright__browser_snapshot, mcp__plugin_playwright_playwright__browser_click, mcp__plugin_playwright_playwright__browser_wait_for, mcp__plugin_playwright_playwright__browser_network_requests, mcp__plugin_playwright_playwright__browser_network_request, mcp__plugin_playwright_playwright__browser_close
+tools: Read, Glob, Grep, Edit, Write, Bash, PowerShell, Skill, mcp__sb-browser__browser_navigate, mcp__sb-browser__browser_snapshot, mcp__sb-browser__browser_click, mcp__sb-browser__browser_wait_for, mcp__sb-browser__browser_network_requests, mcp__sb-browser__browser_network_request, mcp__sb-browser__browser_close
 model: sonnet
 ---
 
@@ -14,6 +14,8 @@ Tên module, route giao diện liên quan, đường dẫn repo `sb-cyber-servic
 ## Cách làm
 
 Làm theo `.claude/skills/api-client-gen/SKILL.md`. Mẫu: `api/base_api.py`, `api/tenant_api.py`, `fixtures/api.py`.
+Bắt request trên giao diện bằng trình duyệt `sb-browser`, đăng nhập theo mục 1 của
+`.claude/skills/discover-locators/SKILL.md`.
 
 ## Ranh giới
 

@@ -6,13 +6,24 @@ argument-hint: <route, ví dụ /tenants> [tên khối giao diện]
 
 # Khảo sát locator cho: $ARGUMENTS
 
-Dùng Playwright MCP (`mcp__plugin_playwright_playwright__*`) để nhìn giao diện thật, rồi đề xuất locator cho `pages/<module>_page.py`.
+Dùng Playwright MCP `sb-browser` (`mcp__sb-browser__*`, khai báo ở `.mcp.json`) để nhìn giao diện thật, rồi đề xuất
+locator cho `pages/<module>_page.py`.
 
 ## 1. Đăng nhập
 
-- Mở `browser_navigate` tới `<BASE_URL>/login` (lấy BASE_URL trong `config/settings.py` hoặc hỏi người dùng; server nội bộ, chứng chỉ tự ký).
-- **Không đọc `.env`, không gõ mật khẩu hộ.** Nhờ người dùng tự đăng nhập trên cửa sổ trình duyệt MCP, hoặc tự điền nếu người dùng dán thông tin vào chat và đồng ý.
-- Sau khi vào được, `browser_navigate` tới route cần khảo sát.
+Mục này là cách đăng nhập chung cho mọi agent dùng `sb-browser` (locator-scout, test-healer, api-explorer,
+testcase-designer).
+
+1. Chạy `.venv/Scripts/python.exe scripts/explore_session.py`. Script đăng nhập bằng tài khoản trong `.env` (qua
+   `config.settings`, không in ra), dùng lại phiên cũ nếu token còn hạn, ghi phiên vào `.auth/explore.json`.
+   - `EXPLORE_READY {"base_url": ..., "reused": ...}`: lấy `base_url`.
+   - Mã 2 (thiếu tài khoản) hoặc 1 (đăng nhập lỗi, server không lên): dừng, báo người gọi đúng dòng lỗi (lỗi môi
+     trường).
+2. `browser_close` (trình duyệt chỉ nạp phiên khi mở mới), rồi `browser_navigate` tới `base_url` + route.
+3. Trang chuyển về `/login` giữa chừng: làm lại bước 1–2 một lần; vẫn bị thì dừng, báo lỗi môi trường.
+
+**Không đọc `.env`, `.auth/`, không gõ mật khẩu vào trang.** `sb-browser` là một trình duyệt dùng chung cho cả
+phiên: mỗi lúc chỉ một agent dùng.
 
 ## 2. Chụp cấu trúc
 

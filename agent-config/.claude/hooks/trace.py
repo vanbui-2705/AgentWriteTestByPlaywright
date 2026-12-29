@@ -157,6 +157,7 @@ def now_ms() -> int:
 def write(session: str, record: dict) -> None:
     """Nối một bản ghi (kèm thời điểm) vào .claude/traces/<session>.jsonl."""
     TRACE_DIR.mkdir(parents=True, exist_ok=True)
+    record.setdefault("run_id", os.environ.get("AGENT_RUN_ID"))
     record = {"ts": time.strftime("%Y-%m-%dT%H:%M:%S"), "ts_ms": now_ms(), **record}
     with open(TRACE_DIR / f"{session}.jsonl", "a", encoding="utf-8") as f:
         f.write(json.dumps(record, ensure_ascii=False) + "\n")

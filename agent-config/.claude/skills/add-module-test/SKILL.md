@@ -42,8 +42,21 @@ Tìm trước khi tạo mới:
 - Khai báo marker mới trong `pytest.ini` **trước** khi dùng.
 - UI dùng `authed_page`; chỉ login qua UI khi đang test chính luồng login.
 - Assertion UI dùng `expect(...)`. Không `sleep`, không selector trong file test.
+- Test UI chụp minh chứng từng bước bằng fixture `evidence`: mỗi dòng trong cột "Các bước" của testcase là một lời gọi, đặt **sau** thao tác và `expect` của bước đó, nhãn chép theo testcase:
+
+  ```python
+  def test_tao_don_vi_03(authed_page, evidence):
+      tenants = TenantPage(authed_page).open()
+      evidence.step("Bước 1: Mở trang Đơn vị")
+      tenants.open_create_dialog()
+      evidence.step("Bước 2: Bấm Thêm mới")
+      ...
+  ```
+
+  Ảnh vào `evidence/<module>/<stt>/step-NN.png` của lượt bàn giao; chạy thường (không có `EVIDENCE_DIR`) thì `step` không làm gì. Không chụp ảnh bằng `page.screenshot` trong test. Test API không dùng `evidence`.
+  (`fixtures/evidence.py` chưa có: thiếu thì vẫn viết lời gọi, báo người dùng là cần fixture.)
 - Test độc lập thứ tự chạy.
-- Lỗi sản phẩm đã biết: để test FAIL, gắn `@pytest.mark.known_bug(<hằng số/mô tả>)` (lý do đặt hằng số trong `data/`). Không dùng `xfail`; ảnh chụp lúc fail do hook `conftest.py` tự nhúng vào báo cáo.
+- Lỗi sản phẩm đã biết: để test FAIL, gắn `@pytest.mark.known_bug(<HẰNG_SỐ>)`, hằng số đặt trong `data/<module>_data.py` theo mẫu `<MÃ-LỖI> | <backend|frontend>: <sai gì> | <YYYY-MM-DD>` (chưa có ticket thì ghi `chưa có ticket`). Không dùng `xfail`, kể cả `request.applymarker(pytest.mark.xfail(...))`; ảnh chụp lúc fail do hook `conftest.py` tự nhúng vào báo cáo.
 - `skip` chỉ khi không chạy được: thiếu dữ liệu nền, tài khoản thiếu quyền, thao tác sẽ thay đổi dữ liệu thật. Lý do skip ghi rõ điều kiện thiếu.
 
 ## 5. Kiểm tra
@@ -57,6 +70,16 @@ pytest --collect-only -q
 - `git status`: không có `.env`, `.auth/`, `reports/`, `test-results/`.
 - Cập nhật `README.md` (mục test hiện có / marker) nếu thêm fixture dùng chung, marker hoặc quy ước mới.
 
+## 5b. Review tự động (bắt buộc, không chờ người dùng yêu cầu)
+
+Ngay sau khi test chạy xong, tự gọi Agent `subagent_type: "test-reviewer"` với: danh sách file đã tạo/sửa và nguồn
+testcase (đường dẫn bảng Excel/MD, `.agent-run/testcases.md`, hoặc dán nguyên dòng testcase người dùng đưa).
+
+- `REVIEW: FAIL`: sửa đúng các lỗi reviewer liệt kê, chạy lại test, gọi reviewer lần nữa. Tối đa 2 vòng; vẫn FAIL thì
+  báo người dùng nguyên văn các dòng lỗi, không báo là xong.
+- Đang chạy trong vai `test-writer` (không gọi được Agent): bỏ qua mục này, trả dòng `REVIEW_NEEDED` cho người gọi.
+
 ## 6. Báo cáo
 
-Tóm tắt: file đã tạo/sửa, số test, kết quả chạy (pass / fail kèm lỗi sản phẩm / skip kèm lý do), test case còn thiếu.
+Tóm tắt: file đã tạo/sửa, số test, kết quả chạy (pass / fail kèm lỗi sản phẩm / skip kèm lý do), kết quả review
+(`REVIEW: PASS`/`REVIEW: FAIL` + lỗi còn lại + bảng đối chiếu bước/kết quả mong muốn), test case còn thiếu.

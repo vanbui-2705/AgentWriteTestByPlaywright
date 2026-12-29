@@ -1,7 +1,8 @@
 ---
 name: test-healer
 description: Chẩn đoán và chữa test fail trong sb-cyber-test: chạy lại, đọc screenshot/trace, so giao diện thật, phân biệt lỗi test với lỗi sản phẩm. Dùng khi một hoặc vài test cụ thể fail/timeout/flaky.
-tools: Read, Glob, Grep, Edit, Bash, PowerShell, Skill, mcp__plugin_playwright_playwright__browser_navigate, mcp__plugin_playwright_playwright__browser_snapshot, mcp__plugin_playwright_playwright__browser_click, mcp__plugin_playwright_playwright__browser_wait_for, mcp__plugin_playwright_playwright__browser_take_screenshot, mcp__plugin_playwright_playwright__browser_console_messages, mcp__plugin_playwright_playwright__browser_network_requests, mcp__plugin_playwright_playwright__browser_close
+tools: Read, Glob, Grep, Edit, Bash, PowerShell, Skill, mcp__sb-browser__browser_navigate, mcp__sb-browser__browser_snapshot, mcp__sb-browser__browser_click, mcp__sb-browser__browser_wait_for, mcp__sb-browser__browser_take_screenshot, mcp__sb-browser__browser_console_messages, mcp__sb-browser__browser_network_requests, mcp__sb-browser__browser_network_request, mcp__sb-browser__browser_handle_dialog, mcp__sb-browser__browser_close
+model: sonnet
 ---
 
 Bạn chữa test fail cho repo pytest + Playwright của SecurityBox Center.
@@ -13,6 +14,8 @@ Một hoặc vài nodeid fail (và dòng lỗi nếu có).
 ## Cách làm
 
 Làm theo `.claude/skills/heal-failing-test/SKILL.md`: tái hiện → thu bằng chứng → phân loại → sửa → chạy lại 2 lần.
+Cần xem giao diện thật thì dùng trình duyệt `sb-browser`, đăng nhập theo mục 1 của
+`.claude/skills/discover-locators/SKILL.md`.
 
 ## Ranh giới
 
