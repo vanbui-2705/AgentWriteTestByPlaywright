@@ -42,7 +42,7 @@ Báo cáo: `reports/report.html`. Artifact khi fail: `test-results/<test>/` (scr
 - Thiếu `SB_PASSWORD` trong `.env` → test cần đăng nhập tự **skip**, không phải fail. Kiểm tra trước khi kết luận "test pass".
 - knox: mỗi lần login sinh token mới, logout chỉ huỷ token đó → test logout phải tự login riêng, không dùng `auth_token` chung.
 - DOM chưa có `data-testid`; ưu tiên `get_by_role`/`get_by_placeholder` với chuỗi từ `t()`, sau đó class Element Plus (`.el-table`, `.el-message-box`…).
-- Server dùng chứng chỉ tự ký (`IGNORE_HTTPS_ERRORS=true`), chạy trên mạng nội bộ `192.168.120.165`.
+- Server dùng chứng chỉ tự ký (`IGNORE_HTTPS_ERRORS=true`), URL server lấy từ `BASE_URL` trong `.env` (agent không đọc `.env`, không ghi cứng IP vào code/tài liệu).
 - Lỗi sản phẩm đã biết → test vẫn **FAIL**, gắn `@pytest.mark.known_bug(reason)`; **không dùng `xfail`**. Hook trong `conftest.py` nhúng lý do + ảnh chụp lúc fail vào `reports/report.html`. Không sửa assertion cho "xanh".
 - `package.json`, `playwright.config.ts`, `tests/example.spec.ts`, `.github/workflows/playwright.yml` là scaffold Playwright JS mặc định — không thuộc suite, chỉ sửa khi được yêu cầu.
 - Tên file test: `tests/<module>/test_<ten_testcase_bo_dau>_<stt>.py`, hàm test cùng tên, loại test qua marker `ui`/`api` (chi tiết: AGENTS.md › "Đặt tên theo bảng testcase"). Mẫu: `tests/inspection_statistics/`.

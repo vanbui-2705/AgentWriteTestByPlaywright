@@ -1,5 +1,9 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "env": {
+    "MCP_TIMEOUT": "120000",
+    "PLAYWRIGHT_MCP_IGNORE_HTTPS_ERRORS": "true"
+  },
   "permissions": {
     "allow": [
       "Bash(pytest:*)",
@@ -11,7 +15,25 @@
       "Bash(git diff:*)",
       "Bash(git log:*)",
       "PowerShell(pytest:*)",
-      "PowerShell(python -m pytest:*)"
+      "PowerShell(python -m pytest:*)",
+      "Bash(.venv/Scripts/python.exe scripts/handover.py:*)",
+      "Bash(.venv/Scripts/python.exe scripts/agent_inbox.py:*)",
+      "Bash(.venv/Scripts/python.exe scripts/sheet_watch.py:*)",
+      "Bash(.venv/Scripts/python.exe scripts/explore_session.py:*)",
+      "Bash(.venv\\Scripts\\python.exe scripts\\explore_session.py:*)",
+      "PowerShell(.venv\\Scripts\\python.exe scripts\\explore_session.py:*)",
+      "Bash(.venv/Scripts/python.exe scripts/check_drafts.py:*)",
+      "Bash(.venv\\Scripts\\python.exe scripts\\check_drafts.py:*)",
+      "Bash(.venv\\Scripts\\python.exe scripts\\sheet_watch.py:*)",
+      "PowerShell(.venv\\Scripts\\python.exe scripts\\check_drafts.py:*)",
+      "Bash(.venv/Scripts/python.exe -m pytest:*)",
+      "Bash(python scripts/handover.py:*)",
+      "Bash(python scripts/agent_inbox.py:*)",
+      "Bash(python scripts/sheet_watch.py:*)",
+      "PowerShell(.venv\\Scripts\\python.exe scripts\\handover.py:*)",
+      "PowerShell(.venv\\Scripts\\python.exe scripts\\agent_inbox.py:*)",
+      "PowerShell(.venv\\Scripts\\python.exe scripts\\sheet_watch.py:*)",
+      "PowerShell(.venv\\Scripts\\python.exe -m pytest:*)"
     ],
     "deny": [
       "Read(./.env)",
@@ -34,6 +56,7 @@
       { "hooks": [{ "type": "command", "command": "python \"$CLAUDE_PROJECT_DIR/.claude/hooks/trace.py\"", "timeout": 10 }] }
     ],
     "PreToolUse": [
+      { "matcher": "Edit|Write|MultiEdit|NotebookEdit|Bash|PowerShell", "hooks": [{ "type": "command", "command": "python \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard.py\"", "timeout": 10 }] },
       { "matcher": "*", "hooks": [{ "type": "command", "command": "python \"$CLAUDE_PROJECT_DIR/.claude/hooks/trace.py\"", "timeout": 10 }] }
     ],
     "PostToolUse": [
@@ -43,6 +66,7 @@
       { "hooks": [{ "type": "command", "command": "python \"$CLAUDE_PROJECT_DIR/.claude/hooks/trace.py\"", "timeout": 30 }] }
     ],
     "Stop": [
+      { "hooks": [{ "type": "command", "command": "python \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard.py\"", "timeout": 30 }] },
       { "hooks": [{ "type": "command", "command": "python \"$CLAUDE_PROJECT_DIR/.claude/hooks/trace.py\"", "timeout": 30 }] }
     ]
   }

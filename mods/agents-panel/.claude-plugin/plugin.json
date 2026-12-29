@@ -1,0 +1,6 @@
+{
+  "name": "agents-panel",
+  "version": "0.1.0",
+  "description": "Pane beside the chat listing running and finished subagents with model, effort, context share, tokens, estimated cost and time",
+  "types": "./types/index.d.ts"
+}
